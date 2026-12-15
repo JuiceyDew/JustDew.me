@@ -61,9 +61,8 @@ if tier_two:
     l1 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in block)
     f2 = min(next((i for i, ch in enumerate(ln) if ch != " "), len(ln)) for ln in t2)
     l2 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in t2)
-    # centre tier two on tier one's ink, then 21 columns left (design
-    # nudges: 5 + 6 + 10)
-    shift = ((f1 + l1) - (f2 + l2)) // 2 - 21
+    # centre tier two on tier one's ink, then 17 columns left (design nudges)
+    shift = ((f1 + l1) - (f2 + l2)) // 2 - 17
     if shift > 0:
         t2 = [" " * shift + ln for ln in t2]
     elif shift < 0:
