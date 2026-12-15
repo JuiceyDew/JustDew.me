@@ -61,13 +61,16 @@ if tier_two:
     l1 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in block)
     f2 = min(next((i for i, ch in enumerate(ln) if ch != " "), len(ln)) for ln in t2)
     l2 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in t2)
-    # centre tier two on tier one's ink, then 11 columns left (design nudge)
-    shift = ((f1 + l1) - (f2 + l2)) // 2 - 11
+    # centre tier two on tier one's ink, then 21 columns left (design
+    # nudges: 5 + 6 + 10)
+    shift = ((f1 + l1) - (f2 + l2)) // 2 - 21
     if shift > 0:
         t2 = [" " * shift + ln for ln in t2]
     elif shift < 0:
-        cut = -shift
-        t2 = [ln[cut:] if ln[:cut].strip(" ") == "" else ln for ln in t2]
+        # WORLD now sits left of tier one's left edge: plain text has no
+        # negative indent, so pad tier one instead and let WORLD stay at 0
+        pad = -shift
+        block = [" " * pad + ln for ln in block]
     block += [""] + t2
 out.write_text("\n".join(block) + "\n", encoding="utf-8")
 
