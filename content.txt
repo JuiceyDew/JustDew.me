@@ -1,0 +1,55 @@
+# ————————————————————————————————————————————————
+# content.txt — every editable string on justdew.me.
+#
+# Edit a value here, then regenerate the site:
+#   bash tools/gen-ascii.sh
+#
+# One "key = value" per line. Lines starting with '#' are comments.
+# Keys map to the data-copy / data-copy-attr / data-copy-marquee slots
+# in index.html — don't rename keys without moving the slots too.
+# ————————————————————————————————————————————————
+
+# — page metadata (title tag, meta description, OG + Twitter card) —
+meta.title = JustDewIt — linux larpmaxxer
+meta.description = Dewey — linux larpmaxxer, NixOS tinkerer, and content creator across Instagram, TikTok, YouTube, and GitHub.
+
+# — marquee strip (the track is this half duplicated; keep it short) —
+marquee.half = larp the world
+
+# — about —
+about.heading = about me
+about.p1 = I'm Dewey — a Linux enthusiast deep in the NixOS ecosystem and a content creator across four platforms. I document my setup, share what I learn along the way, and keep things casual and honest.
+about.p2 = When I'm not tinkering with computers, I enjoy focusing on my faith in Jesus Christ. My relationship with God is far more important than anything in the world.
+
+# — the stack (dl list + terminal card share these keys) —
+stack.heading = my stack
+stack.distro = NixOS
+stack.shell = fish
+stack.terminal = foot
+stack.wm = niri
+stack.prompt = ~/dewey $
+stack.command = fetch
+stack.uptime = ♾️👀
+
+# — socials (github row is first) —
+socials.heading = find me here
+socials.github.handle = @JuiceyDew
+socials.github.link = https://github.com/JuiceyDew
+socials.instagram.handle = @jus.tdewit
+socials.instagram.link = https://www.instagram.com/jus.tdewit/
+socials.tiktok.handle = @render.blender
+socials.tiktok.link = https://www.tiktok.com/@render.blender
+socials.youtube.handle = @just-dew-it
+socials.youtube.link = https://www.youtube.com/@just-dew-it
+
+# — community —
+community.heading = where i hang out
+community.p = I'm a moderator on Discord, keeping the community friendly and the chaos minimal. If you're into Linux, NixOS, or just good conversation — there's a seat for you.
+community.button = join the discord
+community.invite = https://discord.com/invite/WCtmvaFHGg
+community.photo-alt = The Dewey community on Discord
+
+# — footer —
+footer.prompt = ~/dewey $
+footer.command = whoami
+footer.copyright = © 2026 Dewey · justdew.me
