@@ -29,7 +29,7 @@ stack.terminal = foot
 stack.wm = niri
 stack.prompt = ~/dewey $
 stack.command = fetch
-stack.uptime = ♾️👀
+stack.uptime = 👀
 
 # — socials (x row is first, discord row is last) —
 socials.heading = find me here
