@@ -107,7 +107,7 @@ card = f"""<!doctype html>
   </style>
 </head>
 <body>
-  <div class="corner">&#10052; justdewit</div>
+  <div class="corner">&#10052; justdew.me</div>
   <pre class="mark">{html_mod.escape(mark)}</pre>
   <h1>{title}</h1>
   <p class="desc">{html_mod.escape(description)}</p>

@@ -7,7 +7,7 @@ whole page stays reproducible from tools/gen-ascii.sh.
 """
 from pathlib import Path
 
-LABEL = "justdewit"
+LABEL = "justdew.me"
 PAD = 16  # dashes on each side of the ┤ label ├ window
 
 rule = "─" * PAD + f"┤ {LABEL} ├" + "─" * PAD

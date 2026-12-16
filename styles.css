@@ -489,9 +489,12 @@ a { color: var(--accent); }
 
 .foot-mark {
   font-family: var(--font);
-  /* 48 columns of figlet slant: scale it down on phones so it fits the
-     footer instead of hiding half the wordmark behind a scrollbar */
-  font-size: clamp(7px, 2.2vw, 11px);
+  /* 58 columns of figlet slant — "justdew.me" is wider than "justdewit".
+     Fira Code advances exactly 0.6em per column, so 58 columns need
+     34.8em: at 320px the footer's content box is ~223px, which caps the
+     face at 6.4px. Scale it down on phones rather than hide half the
+     wordmark behind a scrollbar. */
+  font-size: clamp(6px, 1.9vw, 11px);
   line-height: 1.25;
   color: var(--ink);
   user-select: none;
@@ -524,6 +527,7 @@ a { color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero { animation: rise 520ms var(--ease) backwards; }
+  .flake-mark { animation: flake-spin 16s linear infinite; }
   .marquee { animation: rise 520ms var(--ease) 100ms backwards; }
 
   .reveal {
@@ -536,6 +540,12 @@ a { color: var(--accent); }
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* clockwise, one turn per 16s. The mark has three-fold symmetry, so the
+   eye reads a full cycle every 5.3s rather than drifting. */
+@keyframes flake-spin {
+  to { transform: rotate(1turn); }
 }
 
 @keyframes rise {
@@ -581,6 +591,7 @@ a { color: var(--accent); }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .caret { animation: none; }
+  .flake-mark { animation: none; }
   .hero, .marquee { animation: none; }
   .social-row, .nav-links a, .arrow { transition: none; }
   .reveal { opacity: 1; transform: none; }

@@ -55,7 +55,7 @@ echo "▸ hero mark: slice tools/hero-banner.txt at the word gaps -> two tiers"
 nix run nixpkgs#python3 -- "$(dirname "$0")/slice-hero.py"
 
 echo "▸ footer wordmark: figlet slant"
-nix run nixpkgs#figlet -- -f slant "justdewit" 2>/dev/null | tidy > "$OUT/footer-wordmark.txt"
+nix run nixpkgs#figlet -- -f slant "justdew.me" 2>/dev/null | tidy > "$OUT/footer-wordmark.txt"
 
 echo "▸ rule band: box-drawing"
 nix run nixpkgs#python3 -- "$(dirname "$0")/gen-rule.py"

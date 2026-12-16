@@ -10,7 +10,7 @@
 # ————————————————————————————————————————————————
 
 # — page metadata (title tag, meta description, OG + Twitter card) —
-meta.title = JustDewIt — linux larpmaxxer
+meta.title = LARP THE WORLD
 meta.description = Dewey — linux larpmaxxer, NixOS tinkerer, and content creator across Instagram, TikTok, YouTube, and GitHub.
 
 # — marquee strip (the track is this half duplicated; keep it short) —
