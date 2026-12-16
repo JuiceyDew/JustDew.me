@@ -24,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -38,6 +38,18 @@ body {
 }
 
 ::selection { background: rgba(108, 150, 224, 0.3); }
+
+/* The hero is art, so it carries a real h1 for readers and crawlers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 a { color: var(--accent); }
 
@@ -74,14 +86,14 @@ a { color: var(--accent); }
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   background: var(--paper); /* solid, not translucent */
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -91,7 +103,7 @@ a { color: var(--accent); }
 /* blue source SVG rendered white on the dark page */
 .flake-mark { width: 16px; height: 16px; filter: brightness(0) invert(1); }
 
-.nav-links { display: inline-flex; gap: 22px; }
+.nav-links { display: inline-flex; gap: 20px; }
 
 .nav-links a {
   font-size: 12px;
@@ -136,7 +148,7 @@ a { color: var(--accent); }
   padding-top: 12px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--muted);
   text-align: center;
@@ -181,14 +193,13 @@ a { color: var(--accent); }
      so it sits centered instead of hard-left */
   width: fit-content;
   margin-inline: auto;
-  /* Scale from the mark's own column budget: IBM Plex Mono advances 0.6em
-     per column, so the widest line — 81 ink columns plus the symmetric
-     padding slice-hero.py adds when WORLD is nudged left — is ~83 columns
-     (≈ 49.8em). The 48.6 divisor is the tuned value and keeps ~40% air on
-     both sides of the plate at every viewport. Headroom: the block only
-     reaches the plate edge at ~138 columns, so WORLD can be nudged ~28
-     columns further left (NUDGE ≈ -39) before an internal scrollbar shows. */
-  font-size: calc(58.5cqw / 48.6);
+  /* Scale from the mark's own column budget: the mono face advances 0.6em per
+     column and the two-tier mark ("Larp The" / "World") is 93 columns wide,
+     so 93 × 0.6em = 55.8em — the divisor below, at 58.5cqw of the plate. That
+     leaves roughly 40% air on each side at any viewport. IBM Plex Mono covers
+     the box-drawing block natively and advances every glyph 0.598em, so the
+     art cannot tear — keep the stack mono end to end (--mono) and it stays true. */
+  font-size: calc(58.5cqw / 55.8);
 }
 
 .eyebrow {
@@ -197,37 +208,7 @@ a { color: var(--accent); }
   font-weight: 500;
   letter-spacing: 0.09em;
   color: var(--muted);
-  margin-bottom: 18px;
-}
-
-/* ————— buttons: flat, sharp ————— */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 28px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  text-decoration: none;
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: 0;
-  transition: background-color 170ms var(--ease), color 170ms var(--ease),
-    border-color 170ms var(--ease), transform 240ms var(--ease);
-}
-
-.btn-solid {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-.btn-solid:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  margin-bottom: 12px;
 }
 
 /* ————— marquee ————— */
@@ -248,7 +229,7 @@ a { color: var(--accent); }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 .mq-cell {
-  padding: 13px 30px;
+  padding: 12px 32px;
   border-right: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 12px;
@@ -267,7 +248,7 @@ a { color: var(--accent); }
 .section {
   width: min(100% - 48px, var(--column));
   margin: 0 auto;
-  padding-top: 92px;
+  padding-top: 88px;
 }
 
 .section .eyebrow,
@@ -277,15 +258,17 @@ a { color: var(--accent); }
   font-size: clamp(30px, 4.4vw, 44px);
   font-weight: 200;
   letter-spacing: -0.025em;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 
 /* ————— divider ————— */
 
 .divider {
-  margin: 76px auto 0;
+  margin: 80px auto 0;
   font-family: var(--mono);
-  font-size: 12px;
+  /* the art is a fixed column count, so let it scale down on phones rather
+     than overflow a 320px viewport into a scrollbar */
+  font-size: clamp(8px, 2.6vw, 12px);
   line-height: 1.4;
   text-align: center;
   color: var(--muted);
@@ -296,9 +279,9 @@ a { color: var(--accent); }
 /* ————— rule band: generated box-drawing divider, in accent ————— */
 
 .rule-band {
-  margin: 76px auto 0;
+  margin: 80px auto 0;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: clamp(8px, 2.6vw, 12px);
   line-height: 1.4;
   text-align: center;
   color: var(--accent);
@@ -306,7 +289,7 @@ a { color: var(--accent); }
   overflow-x: auto;
 }
 
-/* ————— about: generated penguin + text ————— */
+/* ————— about: the sprout + text ————— */
 
 .about-grid {
   display: grid;
@@ -318,15 +301,19 @@ a { color: var(--accent); }
 .ascii-panel {
   border: 1px solid var(--line-strong);
   background: var(--paper-raised);
-  padding: 22px;
+  padding: 24px;
 }
 
 .ascii-panel pre {
   font-family: var(--mono);
-  font-size: 10px;
+  /* the sprout is 23 columns, so it needs the extra size to hold the
+     panel the way the old penguin did */
+  font-size: 12px;
+  /* 1.3 gives a 0.46 cell — close to the 0.5 monospace ratio the art is
+     drawn against, so nothing stretches */
   line-height: 1.3;
   color: var(--ink);
-  /* shrink-to-fit + auto margins center the penguin in the wide panel */
+  /* shrink-to-fit + auto margins center the art in the wide panel */
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
@@ -335,7 +322,7 @@ a { color: var(--accent); }
 
 .about-text p {
   color: var(--muted);
-  font-size: 15.5px;
+  font-size: 16px;
 }
 
 .about-text p + p { margin-top: 16px; }
@@ -345,7 +332,7 @@ a { color: var(--accent); }
 .stack-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-  gap: 36px;
+  gap: 40px;
   align-items: start;
 }
 
@@ -359,7 +346,7 @@ a { color: var(--accent); }
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 13px 4px;
+  padding: 12px 4px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -382,9 +369,9 @@ a { color: var(--accent); }
   border: 1px solid var(--line-strong);
   background: var(--paper-raised);
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.75;
-  padding: 18px 22px 16px;
+  padding: 16px 24px;
 }
 
 .term-head,
@@ -400,24 +387,24 @@ a { color: var(--accent); }
 
 .term-head {
   padding-bottom: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
 .term-foot {
   padding-top: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
   border-top: 1px solid var(--line);
 }
 
 .term-line {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--ink);
 }
 
 .term-out {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   color: var(--ink);
 }
 
@@ -436,16 +423,16 @@ a { color: var(--accent); }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px 10px;
+  padding: 20px 12px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 180ms var(--ease), padding-left 180ms var(--ease);
+  transition: background-color 180ms var(--ease);
 }
 
+/* a surface step, not a layout shift — animating padding reflows the row */
 .social-row:hover {
   background: var(--accent-soft);
-  padding-left: 18px;
 }
 
 .social-name {
@@ -458,7 +445,7 @@ a { color: var(--accent); }
 
 .icon { width: 18px; height: 18px; color: var(--muted); flex: none; }
 
-.social-meta { display: inline-flex; align-items: center; gap: 18px; }
+.social-meta { display: inline-flex; align-items: center; gap: 16px; }
 
 .idx {
   font-family: var(--mono);
@@ -485,29 +472,6 @@ a { color: var(--accent); }
   color: var(--accent);
 }
 
-/* ————— community ————— */
-
-.discord-grid {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 36px;
-  align-items: center;
-}
-
-.discord-photo {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  display: block;
-  border: 1px solid var(--line);
-}
-
-.discord-text p {
-  color: var(--muted);
-  font-size: 15.5px;
-  margin-bottom: 22px;
-}
-
 /* ————— footer ————— */
 
 .footer {
@@ -521,13 +485,15 @@ a { color: var(--accent); }
 
 .foot-plate {
   display: inline-block;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   max-width: 100%;
 }
 
 .foot-mark {
   font-family: var(--mono);
-  font-size: 11px;
+  /* 48 columns of figlet slant: scale it down on phones so it fits the
+     footer instead of hiding half the wordmark behind a scrollbar */
+  font-size: clamp(7px, 2.2vw, 11px);
   line-height: 1.25;
   color: var(--ink);
   user-select: none;
@@ -556,21 +522,6 @@ a { color: var(--accent); }
 
 .foot-copy { margin-bottom: 8px; }
 
-.foot-note {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.foot-note a {
-  color: var(--muted);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
-
-.foot-note a:hover { color: var(--ink); }
-
 /* ————— entrance + scroll reveals ————— */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -579,7 +530,7 @@ a { color: var(--accent); }
 
   .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
     transition: opacity 520ms var(--ease), transform 520ms var(--ease);
   }
 
@@ -598,28 +549,22 @@ a { color: var(--accent); }
 
 @media (max-width: 760px) {
   .hero { min-height: 100svh; padding-top: 40px; }
-  .hero-plate { padding: 16px 18px 12px; }
-  .foot-plate { padding: 16px 18px 12px; }
-  .foot-mark { font-size: 9.5px; }
+  .hero-plate { padding: 16px 16px 12px; }
+  .foot-plate { padding: 16px 16px 12px; }
   .section { padding-top: 72px; }
   .section h2 { margin-bottom: 32px; }
 
   /* minmax(0,…) — keep wide ASCII panels from forcing the track open */
-  .about-grid,
-  .discord-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
 
-  .discord-photo { height: 210px; }
-
-  .nav { padding: 13px 18px; }
+  .nav { padding: 12px 16px; }
   .nav-links { gap: 16px; }
 
-  .mq-cell { padding: 11px 20px; font-size: 11px; }
+  .mq-cell { padding: 12px 20px; font-size: 12px; }
 
   .social-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .social-meta { gap: 14px; }
 
-  .divider { font-size: 10px; }
-  .rule-band { font-size: 10px; }
+  /* the dividers scale on their own now (clamp), no mobile override needed */
 
   .stack-grid { grid-template-columns: minmax(0, 1fr); }
   .term-card { font-size: 11px; }
@@ -632,8 +577,8 @@ a { color: var(--accent); }
   .nav-links { gap: 12px; }
   .nav-links a { font-size: 12px; }
 
-  /* the 38-col penguin needs every pixel at 320px */
-  .ascii-panel { padding: 14px 10px; }
+  /* every column counts at 320px */
+  .ascii-panel { padding: 12px 8px; }
 }
 
 /* ————— reduced motion ————— */
@@ -643,6 +588,6 @@ a { color: var(--accent); }
   .marquee-track { animation: none; }
   .caret { animation: none; }
   .hero, .marquee { animation: none; }
-  .btn, .social-row, .nav-links a, .arrow { transition: none; }
+  .social-row, .nav-links a, .arrow { transition: none; }
   .reveal { opacity: 1; transform: none; }
 }

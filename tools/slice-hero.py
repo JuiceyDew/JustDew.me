@@ -44,8 +44,15 @@ while c <= last:
         gaps.append((start, c))
     c += 1
 
-if gaps:
-    g0, g1 = gaps[-1]  # cut at the final gap: tier two = last word
+# A word gap must be at least this many blank columns: single-column runs are
+# spacing *inside* a word (letters leaning on each other), not a break.
+MIN_GAP = 4
+words = [g for g in gaps if g[1] - g[0] >= MIN_GAP] or gaps
+
+if words:
+    # cut at the widest gap — ties go to the later one — so tier two is the
+    # last word and tier one keeps every word before it
+    g0, g1 = max(words, key=lambda g: (g[1] - g[0], g[0]))
     tier_one = [ln[:g0] for ln in grid]
     tier_two = [ln[g1:] for ln in grid]
 else:  # no gaps: nothing to stack, ship the banner as-is
@@ -61,19 +68,19 @@ if tier_two:
     l1 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in block)
     f2 = min(next((i for i, ch in enumerate(ln) if ch != " "), len(ln)) for ln in t2)
     l2 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in t2)
-    # centre tier two on tier one's ink, then nudge it left (design tweak)
-    NUDGE = -12
-    shift = ((f1 + l1) - (f2 + l2)) // 2 + NUDGE
+    # Centre tier two on tier one's ink — first character to last character —
+    # so both tiers share one centre column and the mark reads as a single
+    # lockup instead of two rows that happen to start at the same place.
+    shift = ((f1 + l1) - (f2 + l2)) // 2
     if shift > 0:
         t2 = [" " * shift + ln for ln in t2]
     elif shift < 0:
-        # WORLD hangs left of tier one's edge. Pad tier one SYMMETRICALLY:
-        # the block is centred by its own width, so equal padding on both
-        # sides keeps tier one's page position while WORLD moves left.
+        # Only reachable if the banner is ever sliced so tier two is the wider
+        # half: pad tier one so the wider tier stays centred on the page.
         pad = -shift
-        block = [" " * pad + ln + " " * pad for ln in block]
+        block = [" " * pad + ln for ln in block]
     block += [""] + t2
 out.write_text("\n".join(block) + "\n", encoding="utf-8")
 
-print(f"banner: {rows} rows x {width} cols, gaps at {gaps}")
+print(f"banner: {rows} rows x {width} cols, word gaps {words}")
 print(f"wrote {out.relative_to(root)}: {len(block)} rows x {max(len(ln) for ln in block)} cols")

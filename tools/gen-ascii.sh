@@ -6,19 +6,22 @@
 # assets/ascii/ by tools/inline-ascii.py, and every data-copy /
 # data-copy-attr / data-copy-marquee slot from content.txt by
 # tools/inline-content.py. Regenerate → re-inline →
-# done. Edit content.txt for copy, tools/penguin.txt for the penguin.
+# done. Edit content.txt for copy, plant.js for the sprout.
 #
 # Generators (all via nix, pinned to nixpkgs):
 #   figlet      — text -> big ASCII (footer wordmark)
 #   jp2a        — image -> ASCII      (divider band)
 #   magick      — builds the divider source image
+#   node        — grows the finished plant frame (tools/write-plant.mjs)
 #   python      — hero banner slicer (tools/slice-hero.py) and the
 #                 box-drawing rule band (tools/gen-rule.py)
 #
 # Hand-cut and shipped verbatim (nothing redrawn):
 #   tools/hero-banner.txt — the "Larp The World" mark; slice-hero.py only
 #     cuts it at the word gaps and re-stacks the last word onto tier two.
-#   tools/penguin.txt     — the about-section penguin, copied as-is.
+#   plant.js              — the about-section sprout, hand-cut stamps grown
+#                           frame by frame; write-plant.mjs writes its last
+#                           frame to assets/ascii/plant.txt for no-JS readers.
 #
 # jp2a note: keep the default --chars palette. It special-cases fully
 # transparent pixels to spaces, which is what lets the divider band fade
@@ -40,8 +43,8 @@ mkdir -p "$OUT" "$TMP"
 # Trim trailing whitespace per line (keeps all meaningful leading spaces).
 tidy() { sed 's/[[:space:]]*$//'; }
 
-echo "▸ penguin: tools/penguin.txt ships verbatim (hand-cut)"
-tidy < tools/penguin.txt > "$OUT/penguin.txt"
+echo "▸ plant: grow the finished frame (plant.js)"
+nix run nixpkgs#nodejs -- tools/write-plant.mjs
 
 echo "▸ divider: radial-gradient band -> ASCII (width 56)"
 nix run nixpkgs#imagemagick -- -size 480x480 radial-gradient:white-black \

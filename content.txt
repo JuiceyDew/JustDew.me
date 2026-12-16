@@ -31,8 +31,10 @@ stack.prompt = ~/dewey $
 stack.command = fetch
 stack.uptime = ♾️👀
 
-# — socials (github row is first) —
+# — socials (x row is first, discord row is last) —
 socials.heading = find me here
+socials.x.handle = @JustDew1t
+socials.x.link = https://x.com/JustDew1t
 socials.github.handle = @JuiceyDew
 socials.github.link = https://github.com/JuiceyDew
 socials.instagram.handle = @jus.tdewit
@@ -41,13 +43,8 @@ socials.tiktok.handle = @render.blender
 socials.tiktok.link = https://www.tiktok.com/@render.blender
 socials.youtube.handle = @just-dew-it
 socials.youtube.link = https://www.youtube.com/@just-dew-it
-
-# — community —
-community.heading = where i hang out
-community.p = I'm a moderator on Discord, keeping the community friendly and the chaos minimal. If you're into Linux, NixOS, or just good conversation — there's a seat for you.
-community.button = join the discord
-community.invite = https://discord.com/invite/WCtmvaFHGg
-community.photo-alt = The Dewey community on Discord
+socials.discord.handle = discord.gg/WCtmvaFHGg
+socials.discord.link = https://discord.com/invite/WCtmvaFHGg
 
 # — footer —
 footer.prompt = ~/dewey $
