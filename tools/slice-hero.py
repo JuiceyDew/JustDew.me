@@ -61,15 +61,17 @@ if tier_two:
     l1 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in block)
     f2 = min(next((i for i, ch in enumerate(ln) if ch != " "), len(ln)) for ln in t2)
     l2 = max(next((i for i in range(len(ln) - 1, -1, -1) if ln[i] != " "), 0) for ln in t2)
-    # centre tier two on tier one's ink: first-to-last character centred
-    shift = ((f1 + l1) - (f2 + l2)) // 2
+    # centre tier two on tier one's ink, then nudge it left (design tweak)
+    NUDGE = -12
+    shift = ((f1 + l1) - (f2 + l2)) // 2 + NUDGE
     if shift > 0:
         t2 = [" " * shift + ln for ln in t2]
     elif shift < 0:
-        # WORLD sits left of tier one's left edge: plain text has no
-        # negative indent, so pad tier one and let WORLD stay at column 0
+        # WORLD hangs left of tier one's edge. Pad tier one SYMMETRICALLY:
+        # the block is centred by its own width, so equal padding on both
+        # sides keeps tier one's page position while WORLD moves left.
         pad = -shift
-        block = [" " * pad + ln for ln in block]
+        block = [" " * pad + ln + " " * pad for ln in block]
     block += [""] + t2
 out.write_text("\n".join(block) + "\n", encoding="utf-8")
 

@@ -163,6 +163,12 @@ a { color: var(--accent); }
   line-height: 1.15;
   color: var(--ink);
   user-select: none;
+  /* .hero centres its text, and text-align applies per LINE BOX — so every
+     row of the mark was centred inside the pre's own width and the art came
+     out as a zigzag (rows drifting 0.5–2 columns). Pin it left: the block is
+     still page-centred by width: fit-content + margin-inline, but each row now
+     renders at the exact column it was authored at. */
+  text-align: left;
   max-width: 100%;
   overflow-x: auto;
   /* the 1.15 line box is tighter than the font's natural ascent+descent,
