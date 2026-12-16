@@ -2,10 +2,8 @@
    White NixOS-flake snow over flat dark. The flakes fall, and the field
    also rides the scrollbar: scroll down and they slide up with you, so the
    page reads as travel through falling snow rather than a loop on a loop.
-   Plus staggered section reveals, and the sprout in the about panel.
+   Plus staggered section reveals.
    No libraries, no glass, no build step. ————— */
-
-import { plantFrame } from './plant.js';
 
 const snowCanvas = document.getElementById('snow');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -172,76 +170,6 @@ function initReveals() {
   }, 1600);
 }
 
-/* ————— the plant —————
-   Grows once, from soil to bloom, when it comes into view. plant.js is a
-   pure function of time, so the frame at any ?t= is reproducible — that
-   is the seek harness, and it doubles as the way to check the art. */
-
-const PLANT_SECONDS = 3.4;
-const PLANT_FPS = 14; // quantised clock: character art wants to step, not slide
-
-function initPlant() {
-  const el = document.querySelector('[data-plant]');
-  if (!el) return;
-
-  // ?t=0.5 renders one frame and leaves it alone.
-  const seek = new URLSearchParams(location.search).get('t');
-  if (seek !== null && Number.isFinite(Number(seek))) {
-    el.textContent = plantFrame(Number(seek));
-    return;
-  }
-
-  const slots = Math.round(PLANT_SECONDS * PLANT_FPS);
-  el.textContent = plantFrame(0); // bare soil, waiting
-
-  let elapsed = 0;
-  let prev = 0;
-  let slot = -1;
-  let running = false;
-
-  const step = (now) => {
-    if (!prev) prev = now;
-    elapsed += Math.min(now - prev, 100); // a hidden tab must not fast-forward
-    prev = now;
-
-    const next = Math.min(Math.floor((elapsed / (PLANT_SECONDS * 1000)) * slots), slots);
-    if (next !== slot) {
-      slot = next;
-      el.textContent = plantFrame(slot / slots);
-    }
-    if (next < slots) requestAnimationFrame(step);
-    else running = false;
-  };
-
-  /* Grow it once, when it comes into view — not while it is off-screen. */
-  const start = () => {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(step);
-  };
-
-  if (typeof IntersectionObserver === 'undefined') {
-    start();
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        io.unobserve(entry.target);
-        start();
-      }
-    },
-    { threshold: 0.25 }
-  );
-  io.observe(el);
-
-  /* Safety net: if IO stalls, grow anything already in view. */
-  setTimeout(() => {
-    if (!running && el.getBoundingClientRect().top < window.innerHeight * 0.75) start();
-  }, 1600);
-}
-
 /* ————— boot ————— */
 
 async function boot() {
@@ -254,7 +182,6 @@ async function boot() {
 
   if (!reduceMotion) {
     initReveals();
-    initPlant();
   }
 
   /* Reduced motion gets the field, held still: no fall, no scroll slide. */

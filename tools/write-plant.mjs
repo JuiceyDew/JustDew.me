@@ -5,7 +5,7 @@
    it from soil to bloom. This writes the last frame only, so a page with
    no JavaScript still shows a plant instead of a patch of dirt. */
 import { writeFileSync } from 'node:fs';
-import { plantFrame, PLANT_ROWS, PLANT_COLS } from '../plant.js';
+import { plantFrame, PLANT_ROWS, PLANT_COLS } from './plant.js';
 
 const frame = plantFrame(1);
 const rows = frame.split('\n');
