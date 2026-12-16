@@ -34,8 +34,8 @@ compute.ledger.foot = 5 machines · 96 GB ram · 7.78 TB storage
 
 compute.thinkpad.host = dew@thinkpad
 compute.thinkpad.model = Lenovo ThinkPad T490
-compute.thinkpad.cpu = Intel Whiskey Lake (exact model not checked)
-compute.thinkpad.gpu = Intel UHD 620 + Nvidia MX250
+compute.thinkpad.cpu = Intel Core i7-8665U (4c/8t)
+compute.thinkpad.gpu = Intel UHD 620 + Nvidia MX250 2 GB
 compute.thinkpad.ram = 24 GB DDR4
 compute.thinkpad.disk = 1 TB NVMe
 
