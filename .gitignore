@@ -1,0 +1,8 @@
+# ————— generated intermediates —————
+# tools/gen-ascii.sh writes scratch images here (and removes them again);
+# the *.txt files it produces are committed on purpose.
+assets/ascii/tmp/
+
+# ————— local tooling droppings —————
+.DS_Store
+*.log

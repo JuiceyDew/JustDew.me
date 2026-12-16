@@ -181,9 +181,13 @@ a { color: var(--accent); }
      so it sits centered instead of hard-left */
   width: fit-content;
   margin-inline: auto;
-  /* 81-col two-tier mark at ~58.5% of the plate: 78cqw / (81 cols × 0.6em
-     advance) = 58.5cqw / 48.6 — air on both sides so no scrollbar can ever
-     pinch, at any viewport */
+  /* Scale from the mark's own column budget: IBM Plex Mono advances 0.6em
+     per column, so the widest line — 81 ink columns plus the symmetric
+     padding slice-hero.py adds when WORLD is nudged left — is ~83 columns
+     (≈ 49.8em). The 48.6 divisor is the tuned value and keeps ~40% air on
+     both sides of the plate at every viewport. Headroom: the block only
+     reaches the plate edge at ~138 columns, so WORLD can be nudged ~28
+     columns further left (NUDGE ≈ -39) before an internal scrollbar shows. */
   font-size: calc(58.5cqw / 48.6);
 }
 
