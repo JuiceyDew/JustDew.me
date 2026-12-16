@@ -140,22 +140,10 @@ a { color: var(--accent); }
 
 /* ————— ASCII plates: the generated art ————— */
 
-.hero-plate,
-.foot-plate {
+.hero-plate {
   border: 1px solid var(--line);
   background: var(--paper-raised);
   padding: 24px 28px 16px;
-}
-
-.foot-plate figcaption {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  text-align: center;
 }
 
 /* full-bleed: the plate spans the hero, and is the container the
@@ -476,32 +464,13 @@ a { color: var(--accent); }
   margin: 120px auto 0;
   padding: 56px 24px 60px;
   border-top: 1px solid var(--line);
+  /* Solid, like the nav: the snowfall canvas is pinned at z-index 0 behind
+     the page, and without a background it shows straight through the
+     footer. Opaque, the flakes stop exactly where this line goes across. */
+  background: var(--paper);
   text-align: center;
   color: var(--muted);
   font-size: 13px;
-}
-
-.foot-plate {
-  display: inline-block;
-  margin-bottom: 32px;
-  max-width: 100%;
-}
-
-.foot-mark {
-  font-family: var(--font);
-  /* 58 columns of figlet slant — "justdew.me" is wider than "justdewit".
-     Fira Code advances exactly 0.6em per column, so 58 columns need
-     34.8em: at 320px the footer's content box is ~223px, which caps the
-     face at 6.4px. Scale it down on phones rather than hide half the
-     wordmark behind a scrollbar. */
-  font-size: clamp(6px, 1.9vw, 11px);
-  line-height: 1.25;
-  color: var(--ink);
-  user-select: none;
-  display: inline-block;
-  text-align: left;
-  max-width: 100%;
-  overflow-x: auto;
 }
 
 .foot-term {
@@ -558,7 +527,6 @@ a { color: var(--accent); }
 @media (max-width: 760px) {
   .hero { min-height: 100svh; padding-top: 40px; }
   .hero-plate { padding: 16px 16px 12px; }
-  .foot-plate { padding: 16px 16px 12px; }
   .section { padding-top: 72px; }
   .section h2 { margin-bottom: 32px; }
 

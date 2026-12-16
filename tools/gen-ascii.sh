@@ -9,7 +9,6 @@
 # done. Edit content.txt for copy, plant.js for the sprout.
 #
 # Generators (all via nix, pinned to nixpkgs):
-#   figlet      — text -> big ASCII (footer wordmark)
 #   jp2a        — image -> ASCII      (divider band)
 #   magick      — builds the divider source image
 #   node        — grows the finished plant frame (tools/write-plant.mjs)
@@ -53,9 +52,6 @@ nix run nixpkgs#jp2a -- --width=56 "$TMP/band.png" 2>/dev/null | tidy > "$OUT/di
 
 echo "▸ hero mark: slice tools/hero-banner.txt at the word gaps -> two tiers"
 nix run nixpkgs#python3 -- "$(dirname "$0")/slice-hero.py"
-
-echo "▸ footer wordmark: figlet slant"
-nix run nixpkgs#figlet -- -f slant "justdew.me" 2>/dev/null | tidy > "$OUT/footer-wordmark.txt"
 
 echo "▸ rule band: box-drawing"
 nix run nixpkgs#python3 -- "$(dirname "$0")/gen-rule.py"
