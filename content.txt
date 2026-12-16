@@ -18,7 +18,7 @@ marquee.half = larp the world
 
 # — about —
 about.heading = about me
-about.p1 = Yoooo!!!! My name is Dewey. I'm an 18 yr old who values privacy and sovereignty. I do not trust cloud based companies, thus I have been on a mission to move to local hosted services. To me a privacy policy doesn't mean a lot because a company has the ability to disregard it anyway. History has proven it. It is time to take control of our information and property. Become sovereign!!!
+about.p1 = Yoooo!!!! My name is Dewey. I'm an 17 yr old who values privacy and sovereignty. I do not trust cloud based companies, thus I have been on a mission to move to local hosted services. To me a privacy policy doesn't mean a lot because a company has the ability to disregard it anyway. History has proven it. It is time to take control of our information and property. Become sovereign!!!
 about.p2 = When I'm not tinkering with computers, I enjoy focusing on my faith in Jesus Christ. My relationship with God is far more important than anything in the world.
 
 # — the compute (five machines, one shared flake) —
