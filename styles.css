@@ -292,9 +292,17 @@ a { color: var(--accent); }
 /* ————— about: prose ————— */
 
 /* 920px is the column width, which is ~95 characters a line at 16px.
-   Prose wants half that, so the paragraphs keep their own measure. */
+   Prose wants half that, so the block keeps its own measure and sits
+   centred in the column. The lines inside stay flush left — centring
+   five lines of prose raggedly on both edges is harder to read. */
+#about .eyebrow,
+#about h2 {
+  text-align: center;
+}
+
 .about-text {
   max-width: 62ch;
+  margin-inline: auto;
 }
 
 .about-text p {
