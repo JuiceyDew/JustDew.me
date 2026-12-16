@@ -34,7 +34,7 @@
     <a class="wordmark" href="#top"><img src="assets/nix-snowflake.svg" alt="" class="flake-mark" />justdew.me</a>
     <span class="nav-links">
       <a href="#about">about</a>
-      <a href="#stack">stack</a>
+      <a href="#compute">compute</a>
       <a href="#socials">socials</a>
     </span>
   </nav>
@@ -81,32 +81,119 @@
       </div>
     </section>
 
-    <!-- The stack -->
+    <!-- The compute -->
     <div class="rule-band" data-ascii="assets/ascii/rule.txt" aria-hidden="true">────────────────┤ justdew.me ├────────────────</div>
 
-    <section class="section" id="stack">
-      <p class="eyebrow">// the stack</p>
-      <h2 data-copy="stack.heading">my stack</h2>
-      <div class="stack-grid">
-        <dl class="stack-list">
-          <div class="stack-row"><dt>distro</dt><dd data-copy="stack.distro">NixOS</dd></div>
-          <div class="stack-row"><dt>shell</dt><dd data-copy="stack.shell">fish</dd></div>
-          <div class="stack-row"><dt>terminal</dt><dd data-copy="stack.terminal">foot</dd></div>
-          <div class="stack-row"><dt>wm</dt><dd data-copy="stack.wm">niri</dd></div>
-        </dl>
-        <div class="term-card">
-          <div class="term-head" aria-hidden="true"><span>┌─ ~/dewey · session</span><span>─┐</span></div>
-          <div class="term-body">
-            <p class="term-line"><span class="prompt" data-copy="stack.prompt">~/dewey $</span> <span data-copy="stack.command">fetch</span></p>
-            <p class="term-out"><span class="term-key">OS</span><span data-copy="stack.distro">NixOS</span></p>
-            <p class="term-out"><span class="term-key">WM</span><span data-copy="stack.wm">niri</span></p>
-            <p class="term-out"><span class="term-key">Shell</span><span data-copy="stack.shell">fish</span></p>
-            <p class="term-out"><span class="term-key">Terminal</span><span data-copy="stack.terminal">foot</span></p>
-            <p class="term-out"><span class="term-key">Uptime</span><span class="term-value"><svg class="icon inf" viewBox="0 0 24 24" role="img" aria-label="infinity"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg><span data-copy="stack.uptime">👀</span></span></p>
+    <section class="section" id="compute">
+      <p class="eyebrow">// compute</p>
+      <h2 data-copy="compute.heading">my compute</h2>
+      <p class="compute-note" data-copy="compute.note">five machines, one distro — every one of them runs NixOS</p>
+
+      <div class="plate">
+        <p class="plate-head" data-copy="compute.ledger.head">nixos · hosts</p>
+        <p class="ledger-group" data-copy="compute.ledger.daily">daily driver</p>
+        <ul class="ledger">
+        <li class="ledger-row">
+          <svg class="icon ledger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>
+          <div class="ledger-id">
+            <span class="ledger-title">
+              <span class="ledger-host" data-copy="compute.thinkpad.host">dew@thinkpad</span>
+              <span class="ledger-model" data-copy="compute.thinkpad.model">Lenovo ThinkPad T490</span>
+            </span>
+            <span class="ledger-sub">
+              <span class="ledger-line"><span data-copy="compute.thinkpad.cpu">Intel Whiskey Lake (exact model not checked)</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.thinkpad.gpu">Intel UHD 620 + Nvidia MX250</span></span>
+              <span class="ledger-line"><span data-copy="compute.thinkpad.ram">24 GB DDR4</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.thinkpad.disk">1 TB NVMe</span></span>
+            </span>
           </div>
-          <div class="term-foot" aria-hidden="true"><span>└─ justdew.me</span><span>─┘</span></div>
-        </div>
+        </li>
+        </ul>
+
+        <p class="ledger-group" data-copy="compute.ledger.servers">server nodes</p>
+        <ul class="ledger">
+        <li class="ledger-row">
+          <svg class="icon ledger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+          <div class="ledger-id">
+            <span class="ledger-title">
+              <span class="ledger-host" data-copy="compute.omen.host">dew@omen</span>
+              <span class="ledger-model" data-copy="compute.omen.model">HP OMEN 40L, GT21</span>
+            </span>
+            <span class="ledger-sub">
+              <span class="ledger-line"><span data-copy="compute.omen.cpu">Intel i5-12400F (6 cores, 12 threads, up to 4.4 GHz)</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.omen.gpu">Nvidia RTX 3060 (12 GB VRAM)</span></span>
+              <span class="ledger-line"><span data-copy="compute.omen.ram">32 GB DDR4</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.omen.disk">1 TB NVMe + 3× 1 TB HDD</span></span>
+            </span>
+          </div>
+        </li>
+        <li class="ledger-row">
+          <svg class="icon ledger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>
+          <div class="ledger-id">
+            <span class="ledger-title">
+              <span class="ledger-host" data-copy="compute.left.host">left@left</span>
+              <span class="ledger-model" data-copy="compute.left.model">HP OMEN 15, likely 2020 15-ek</span>
+            </span>
+            <span class="ledger-sub">
+              <span class="ledger-line"><span data-copy="compute.left.cpu">Intel i7-10750H (6 cores, 12 threads, up to 5 GHz)</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.left.gpu">Intel UHD + Nvidia RTX 2060 Mobile (6 GB VRAM)</span></span>
+              <span class="ledger-line"><span data-copy="compute.left.ram">16 GB DDR4</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.left.disk">250 GB NVMe</span></span>
+            </span>
+          </div>
+        </li>
+        <li class="ledger-row">
+          <svg class="icon ledger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>
+          <div class="ledger-id">
+            <span class="ledger-title">
+              <span class="ledger-host" data-copy="compute.right.host">right@right</span>
+            </span>
+            <span class="ledger-sub">
+              <span class="ledger-line"><span data-copy="compute.right.cpu">Intel i5-11400H (6 cores)</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.right.gpu">Intel UHD + Nvidia RTX 3050 Mobile</span></span>
+              <span class="ledger-line"><span data-copy="compute.right.ram">16 GB DDR4</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.right.disk">500 GB NVMe</span></span>
+            </span>
+          </div>
+        </li>
+        <li class="ledger-row">
+          <svg class="icon ledger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+          <div class="ledger-id">
+            <span class="ledger-title">
+              <span class="ledger-host" data-copy="compute.bank.host">sperm@bank</span>
+              <span class="ledger-model" data-copy="compute.bank.model">ZimaBoard 2</span>
+            </span>
+            <span class="ledger-sub">
+              <span class="ledger-line"><span data-copy="compute.bank.cpu">Intel N150 (quad-core, up to 3.6 GHz)</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.bank.gpu">Intel integrated only</span></span>
+              <span class="ledger-line"><span data-copy="compute.bank.ram">8 GB LPDDR5</span><span class="ledger-sep" aria-hidden="true">·</span><span data-copy="compute.bank.disk">30 GB built-in + 2× 1 TB HDD</span></span>
+            </span>
+          </div>
+        </li>
+        </ul>
+        <p class="plate-foot" data-copy="compute.ledger.foot">5 machines · 96 GB ram · 7.78 TB storage</p>
       </div>
+
+      <figure class="plate config-plate">
+        <figcaption class="plate-head">
+          <span><span class="prompt" data-copy="compute.tree.prompt">~/nixos $</span> <span>tree</span></span>
+          <span data-copy="compute.tree.note">one flake, five hosts</span>
+        </figcaption>
+        <pre class="config-tree" data-ascii="assets/ascii/nix-tree.txt">├── configuration.nix
+├── desktop.nix
+├── diddyprison.nix
+├── dotfiles
+│   ├── foot
+│   │   └── foot.ini
+│   └── niri
+│       └── config.kdl
+├── flake.lock
+├── flake.nix
+├── gpu.nix
+├── hosts
+│   ├── bank.nix
+│   ├── left-hardware.nix
+│   ├── left.nix
+│   ├── omen-hardware.nix
+│   ├── omen.nix
+│   ├── right-hardware.nix
+│   ├── right.nix
+│   ├── thinkpad-hardware.nix
+│   └── thinkpad.nix
+├── server.nix
+└── strata.nix</pre>
+      </figure>
     </section>
 
     <div class="divider" data-ascii="assets/ascii/divider.txt" aria-hidden="true">   ....',,;:cllodxkkO0KKXNWMMWNXXK0Okkxdollc:;;,'....</div>
@@ -168,6 +255,10 @@
   <!-- Footer -->
   <footer class="footer">
     <p class="foot-term"><span class="prompt" data-copy="footer.prompt">~/dewey $</span> <span data-copy="footer.command">whoami</span><span class="caret" aria-hidden="true">▌</span></p>
+    <p class="foot-build">
+      <img src="assets/qwen-mark.png" alt="" class="qwen-mark" width="64" height="63" />
+      <span><span data-copy="colophon.lead">made with</span> <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" data-copy="colophon.model">qwen4-35b-a3b-gsq-rco-iq3_s</a> <span data-copy="colophon.using">using</span> <a href="https://github.com/Niko1221/Strata" data-copy="colophon.provider">strata</a><span aria-hidden="true">, </span><span data-copy="colophon.tools">pi and opencode</span></span>
+    </p>
     <p class="foot-copy" data-copy="footer.copyright">© 2026 Dewey · justdew.me</p>
   </footer>
 

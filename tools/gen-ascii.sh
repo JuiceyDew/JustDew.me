@@ -18,6 +18,8 @@
 # Hand-cut and shipped verbatim (nothing redrawn):
 #   tools/hero-banner.txt — the "Larp The World" mark; slice-hero.py only
 #     cuts it at the word gaps and re-stacks the last word onto tier two.
+#   assets/ascii/nix-tree.txt — the flake layout, minus README.md, kept as
+#     it was pasted so the tree still reads as the real thing.
 #   plant.js              — the about-section sprout, hand-cut stamps grown
 #                           frame by frame; write-plant.mjs writes its last
 #                           frame to assets/ascii/plant.txt for no-JS readers.

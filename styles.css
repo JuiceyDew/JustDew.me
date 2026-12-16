@@ -188,9 +188,9 @@ a { color: var(--accent); }
   /* Scale from the mark's own column budget: the mono face advances 0.6em per
      column and the two-tier mark ("Larp The" / "World") is 93 columns wide,
      so 93 × 0.6em = 55.8em — the divisor below, at 58.5cqw of the plate. That
-     leaves roughly 40% air on each side at any viewport. IBM Plex Mono covers
-     the box-drawing block natively and advances every glyph 0.598em, so the
-     art cannot tear — keep the stack mono end to end (--mono) and it stays true. */
+     leaves roughly 40% air on each side at any viewport. Fira Code covers
+     the box-drawing block natively and advances every glyph 0.6em, so the
+     art cannot tear — keep the whole site mono (--font) and it stays true. */
   font-size: calc(58.5cqw / 55.8);
 }
 
@@ -299,94 +299,68 @@ a { color: var(--accent); }
 
 .about-text p + p { margin-top: 16px; }
 
-/* ————— the stack: mono list + terminal card ————— */
+/* ————— the compute: a fleet ledger on one plate ————— */
 
-.stack-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-  gap: 40px;
-  align-items: start;
+.compute-note {
+  max-width: 62ch;
+  /* the h2 already carries 40px below it — pull the note up into that */
+  margin: -24px auto 40px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.stack-list {
-  margin: 0;
-  border-top: 1px solid var(--line);
+/* the ledger and the tree share one plate treatment: same size, same rules */
+.plate {
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding: 20px 24px;
 }
 
-.stack-row {
+.plate-head,
+.plate-foot {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--line);
-}
-
-.stack-row dt {
   font-family: var(--font);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--faint);
+  color: var(--muted);
 }
 
-.stack-row dd {
-  margin: 0;
+/* a label sits closer to its own items than to the line above it */
+.plate-head { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.plate-foot { padding-top: 16px; border-top: 1px solid var(--line); }
+
+.ledger { list-style: none; margin: 0; padding: 0; }
+
+/* role groups inside the one plate. The margin does the separating, so rows
+   only need a rule between themselves — :last-child drops it per group. */
+.ledger-group {
   font-family: var(--font);
-  font-size: 13px;
-  color: var(--ink);
-  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 20px 0 0;
 }
 
-.term-card {
-  border: 1px solid var(--line-strong);
-  background: var(--paper-raised);
-  font-family: var(--font);
-  font-size: 13px;
-  line-height: 1.75;
-  padding: 16px 24px;
-}
+/* the first group hangs off the plate caption, so it needs no air above it */
+.plate-head + .ledger-group { margin-top: 16px; }
 
-.term-head,
-.term-foot {
+.ledger-row {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.term-head {
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
+  transition: background-color 160ms var(--ease);
 }
 
-.term-foot {
-  padding-top: 12px;
-  margin-top: 16px;
-  border-top: 1px solid var(--line);
-}
+.ledger-row:last-child { border-bottom: 0; }
 
-.term-line {
-  margin-bottom: 8px;
-  color: var(--ink);
-}
+/* a surface step, not a lift — the treatment the socials already use */
+.ledger-row:hover { background: var(--accent-soft); }
 
-.term-out {
-  display: flex;
-  gap: 16px;
-  color: var(--ink);
-}
-
-.term-value { display: inline-flex; align-items: center; gap: 8px; }
-
-/* the infinity is drawn, not typed: a stroked glyph, not an emoji */
-.icon.inf {
-  width: 18px;   /* same box as the social icons */
-  height: 18px;
-  color: var(--accent);
+/* Lucide draws these as strokes, not fills — .icon only sets the box */
+.ledger-icon {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -394,10 +368,47 @@ a { color: var(--accent); }
   stroke-linejoin: round;
 }
 
-.term-key {
-  flex: none;
-  min-width: 88px;
-  color: var(--faint);
+.ledger-id { flex: 1 1 auto; min-width: 0; }
+
+.ledger-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ledger-host {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ledger-model,
+.ledger-sub {
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ledger-sub { display: block; margin-top: 4px; }
+
+.ledger-sep { padding: 0 4px; }
+
+/* capacity gets its own line: cpu · gpu on top, ram · disk beneath. Two lines
+   on every node, so no row wraps to a different height than its neighbours. */
+.ledger-line { display: block; }
+
+.config-plate { margin-top: 40px; }
+
+.config-tree {
+  margin-top: 16px;
+  font-family: var(--font);
+  /* longest line is 29 columns; scale it rather than scroll it */
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-x: auto;
 }
 
 /* ————— socials: hairline list ————— */
@@ -490,7 +501,40 @@ a { color: var(--accent); }
   50% { opacity: 0; }
 }
 
+/* ————— what the page runs on ————— */
+
+.foot-build {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* the real Qwen mark, cropped from logo_qwen3.png in Qwen's own repository */
+.qwen-mark {
+  flex: none;
+  display: block;
+  width: 22px;
+  height: auto;
+}
+
+.foot-build a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+}
+
+.foot-build a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--line-strong);
+}
+
 .foot-copy { margin-bottom: 8px; }
+
 
 /* ————— entrance + scroll reveals ————— */
 
@@ -539,9 +583,9 @@ a { color: var(--accent); }
 
   /* the dividers scale on their own now (clamp), no mobile override needed */
 
-  .stack-grid { grid-template-columns: minmax(0, 1fr); }
-  .term-card { font-size: 11px; }
-  .term-key { min-width: 72px; }
+  .plate { padding: 16px; }
+  .plate-head, .plate-foot { flex-direction: column; gap: 4px; }
+  .ledger-row { flex-wrap: wrap; }
 }
 
 /* four nav links need breathing room on the smallest screens */
@@ -561,6 +605,6 @@ a { color: var(--accent); }
   .caret { animation: none; }
   .flake-mark { animation: none; }
   .hero, .marquee { animation: none; }
-  .social-row, .nav-links a, .arrow { transition: none; }
+  .social-row, .nav-links a, .arrow, .ledger-row { transition: none; }
   .reveal { opacity: 1; transform: none; }
 }

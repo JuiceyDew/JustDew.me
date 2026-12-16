@@ -37,7 +37,17 @@ def fill(match: re.Match) -> str:
 html = pattern.sub(fill, html)
 html_path.write_text(html, encoding="utf-8")
 
+# Anything carrying data-ascii on an element the pattern cannot reach would
+# be skipped in silence, so name it instead.
+skipped = sorted({
+    m.group(1) for m in re.finditer(r'<([a-zA-Z][\w-]*)\b[^>]*?\bdata-ascii="[^"]+"', html)
+    if m.group(1) not in ("pre", "div")
+})
+
 print(f"inline-ascii: filled {filled} slot(s)")
+if skipped:
+    print("skipped (only pre/div are filled):", ", ".join(skipped), file=sys.stderr)
+    sys.exit(1)
 if missing:
     print("missing:", ", ".join(missing), file=sys.stderr)
     sys.exit(1)

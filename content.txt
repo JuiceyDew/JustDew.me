@@ -21,15 +21,53 @@ about.heading = about me
 about.p1 = Yoooo!!!! My name is Dewey. I'm an 18 yr old who values privacy and sovereignty. I do not trust cloud based companies, thus I have been on a mission to move to local hosted services. To me a privacy policy doesn't mean a lot because a company has the ability to disregard it anyway. History has proven it. It is time to take control of our information and property. Become sovereign!!!
 about.p2 = When I'm not tinkering with computers, I enjoy focusing on my faith in Jesus Christ. My relationship with God is far more important than anything in the world.
 
-# — the stack (dl list + terminal card share these keys) —
-stack.heading = my stack
-stack.distro = NixOS
-stack.shell = fish
-stack.terminal = foot
-stack.wm = niri
-stack.prompt = ~/dewey $
-stack.command = fetch
-stack.uptime = 👀
+# — the compute (five machines, one shared flake) —
+compute.heading = my compute
+compute.note = five machines, one distro — every one of them runs NixOS
+
+# — the ledger: the plate caption, the two role groups and the
+# fleet total it adds up to —
+compute.ledger.head = nixos · hosts
+compute.ledger.daily = daily driver
+compute.ledger.servers = server nodes
+compute.ledger.foot = 5 machines · 96 GB ram · 7.78 TB storage
+
+compute.thinkpad.host = dew@thinkpad
+compute.thinkpad.model = Lenovo ThinkPad T490
+compute.thinkpad.cpu = Intel Whiskey Lake (exact model not checked)
+compute.thinkpad.gpu = Intel UHD 620 + Nvidia MX250
+compute.thinkpad.ram = 24 GB DDR4
+compute.thinkpad.disk = 1 TB NVMe
+
+compute.omen.host = dew@omen
+compute.omen.model = HP OMEN 40L, GT21
+compute.omen.cpu = Intel i5-12400F (6 cores, 12 threads, up to 4.4 GHz)
+compute.omen.gpu = Nvidia RTX 3060 (12 GB VRAM)
+compute.omen.ram = 32 GB DDR4
+compute.omen.disk = 1 TB NVMe + 3× 1 TB HDD
+
+compute.left.host = left@left
+compute.left.model = HP OMEN 15, likely 2020 15-ek
+compute.left.cpu = Intel i7-10750H (6 cores, 12 threads, up to 5 GHz)
+compute.left.gpu = Intel UHD + Nvidia RTX 2060 Mobile (6 GB VRAM)
+compute.left.ram = 16 GB DDR4
+compute.left.disk = 250 GB NVMe
+
+compute.right.host = right@right
+compute.right.cpu = Intel i5-11400H (6 cores)
+compute.right.gpu = Intel UHD + Nvidia RTX 3050 Mobile
+compute.right.ram = 16 GB DDR4
+compute.right.disk = 500 GB NVMe
+
+compute.bank.host = sperm@bank
+compute.bank.model = ZimaBoard 2
+compute.bank.cpu = Intel N150 (quad-core, up to 3.6 GHz)
+compute.bank.gpu = Intel integrated only
+compute.bank.ram = 8 GB LPDDR5
+compute.bank.disk = 30 GB built-in + 2× 1 TB HDD
+
+compute.tree.prompt = ~/nixos $
+compute.tree.note = one flake, five hosts
 
 # — socials (x row is first, discord row is last) —
 socials.heading = find me here
@@ -47,6 +85,13 @@ socials.discord.handle = discord.gg/WCtmvaFHGg
 socials.discord.link = https://discord.com/invite/WCtmvaFHGg
 
 # — footer —
+# — the build credit in the top bar: model and provider, each linking out —
+colophon.lead = made with
+colophon.model = qwen4-35b-a3b-gsq-rco-iq3_s
+colophon.using = using
+colophon.provider = strata
+colophon.tools = pi and opencode
+
 footer.prompt = ~/dewey $
 footer.command = whoami
 footer.copyright = © 2026 Dewey · justdew.me

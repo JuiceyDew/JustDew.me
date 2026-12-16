@@ -1,0 +1,23 @@
+├── configuration.nix
+├── desktop.nix
+├── diddyprison.nix
+├── dotfiles
+│   ├── foot
+│   │   └── foot.ini
+│   └── niri
+│       └── config.kdl
+├── flake.lock
+├── flake.nix
+├── gpu.nix
+├── hosts
+│   ├── bank.nix
+│   ├── left-hardware.nix
+│   ├── left.nix
+│   ├── omen-hardware.nix
+│   ├── omen.nix
+│   ├── right-hardware.nix
+│   ├── right.nix
+│   ├── thinkpad-hardware.nix
+│   └── thinkpad.nix
+├── server.nix
+└── strata.nix
